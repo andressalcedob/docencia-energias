@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calendario Académico 2027 · Docencia Energías</title>
+<meta name="description" content="Calendario académico 2027 de pregrado (Acuerdo 026 de 2026 del Consejo Académico) para docentes de los programas en Energías – Universidad de La Guajira.">
+<meta name="theme-color" content="#0b2f2a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='12' fill='%230b5d52'/><g stroke='%23f2b705' stroke-width='3.5' stroke-linecap='round' fill='none'><path d='M24 22V8'/><path d='M24 22l12 7'/><path d='M24 22l-12 7'/><path d='M24 24v17'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;112,700;100,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Página aparte (no enlazada desde index.html) con el calendario 2027 en dos pestañas, una por periodo.
+   Mismos colores y tablas que el calendario de la página principal. */
+:root{
+  --bg:#f2f5f4; --surface:#ffffff; --surface-2:#e7eeec;
+  --ink:#0f1f1b; --muted:#53645e; --line:#d4dedb;
+  --brand:#0b5d52; --brand-2:#12806f;
+  --sun:#f2b705; --sun-soft:#fff3cc;
+  --done:#98a6a1;
+  --radius:12px; --shadow:0 1px 2px rgba(11,40,35,.06),0 8px 24px -12px rgba(11,40,35,.18);
+  --f-display:Archivo,"Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c1513; --surface:#13201d; --surface-2:#192a26;
+    --ink:#e6eeeb; --muted:#9cb0a9; --line:#243631;
+    --brand:#6fd3bf; --brand-2:#4dbba6;
+    --sun:#f5c43a; --sun-soft:#2b2410;
+    --done:#5f706a; --shadow:none;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px;border-radius:6px}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.d{font-family:var(--f-mono);font-size:.92em;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+/* Encabezado */
+.top{background:#0b2f2a;color:#f4f7f6}
+.top .wrap{padding-block:32px 28px}
+.back{display:inline-block;font-size:13.5px;font-weight:500;color:#c9d6d2;text-underline-offset:3px;margin-bottom:14px}
+.back:hover{color:#f4f7f6}
+h1{font-family:var(--f-display);font-stretch:112%;font-weight:700;font-size:clamp(28px,5vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+h1 em{font-style:normal;color:#f7811e}
+.top p{margin:0;color:#c9d6d2;font-size:14.5px}
+
+main{padding-block:28px 64px}
+
+/* Pestañas */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.tab{font:600 14px var(--f-body);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer}
+.tab:hover{color:var(--ink);border-color:var(--brand-2)}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.past-toggle{margin-left:auto;font:600 12px var(--f-body);color:var(--brand);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap}
+.past-toggle:hover{border-color:var(--brand)}
+.past-toggle[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* Tablas de calendario */
+.legend{font-size:13px;color:var(--muted);margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.tscroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--surface-2);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+tbody tr:last-child td{border-bottom:none}
+td.d{white-space:nowrap}
+td small{color:var(--muted)}
+tr.group td{background:var(--surface-2);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--brand);padding-block:7px}
+tr.done{display:none}
+.show-past tr.done{display:table-row}
+.show-past tr.done td{color:var(--done)}
+.show-past tr.empty{display:none}
+tr.now td{background:var(--sun-soft)}
+tr.now td:first-child{box-shadow:inset 4px 0 0 var(--sun)}
+tr.next td:first-child{box-shadow:inset 4px 0 0 var(--brand-2)}
+.tag{display:inline-block;font-family:var(--f-body);font-size:11px;font-weight:600;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.tag.now{background:var(--sun);color:#2a1d00}
+.tag.next{background:var(--brand-2);color:#fff}
+.source{font-size:13px;color:var(--muted);margin:18px 0 0}
+
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer .wrap{padding-block:22px 40px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="./">← Docencia Programas en Energías</a>
+    <h1>Calendario Académico <em>2027</em></h1>
+    <p>Programas de pregrado · Universidad de La Guajira</p>
+  </div>
+</header>
+
+<main class="wrap" id="cal2027">
+  <div class="tabs" role="tablist" aria-label="Periodo académico">
+    <button type="button" class="tab" role="tab" id="tab-1" aria-controls="p1" aria-selected="true">Primer periodo 2027-1</button>
+    <button type="button" class="tab" role="tab" id="tab-2" aria-controls="p2" aria-selected="false" tabindex="-1">Segundo periodo 2027-2</button>
+    <button type="button" class="past-toggle" id="past-toggle" aria-pressed="false">Ver fechas pasadas</button>
+  </div>
+  <p class="legend">
+    <span><i style="background:var(--sun)"></i>En curso</span>
+    <span><i style="background:var(--brand-2)"></i>Próximo</span>
+    <span>Las fechas que ya pasaron se ocultan solas.</span>
+  </p>
+
+  <section id="p1" role="tabpanel" aria-labelledby="tab-1">
+    <div class="card"><div class="tscroll">
+      <table class="cal">
+        <thead><tr><th>Actividad</th><th>Desde</th><th>Hasta</th></tr></thead>
+        <tbody>
+            <tr class="group"><td colspan="3">Cierre del periodo 2026-2</td></tr>
+            <tr data-s="2026-12-18" data-e="2026-12-18"><td>Terminación del semestre académico 2026-2</td><td class="d">18 dic 2026</td><td class="d">18 dic 2026</td></tr>
+            <tr data-s="2026-12-18" data-e="2026-12-22"><td>Cierre del semestre en el sistema académico</td><td class="d">18 dic 2026</td><td class="d">22 dic 2026</td></tr>
+            <tr data-s="2026-12-23" data-e="2027-01-15"><td>Vacaciones docentes</td><td class="d">23 dic 2026</td><td class="d">15 ene 2027</td></tr>
+            <tr class="group"><td colspan="3">Planificación académica 2027</td></tr>
+            <tr data-s="2026-11-09" data-e="2026-12-14"><td>Ingreso y aprobación de la planificación académica</td><td class="d">09 nov 2026</td><td class="d">14 dic 2026</td></tr>
+            <tr data-s="2027-01-18" data-e="2027-01-18"><td>Revisión y aprobación de la planificación académica</td><td class="d">18 ene 2027</td><td class="d">18 ene 2027</td></tr>
+            <tr data-s="2027-01-19" data-e="2027-01-20"><td>Retroalimentación de los ajustes</td><td class="d">19 ene 2027</td><td class="d">20 ene 2027</td></tr>
+            <tr data-s="2027-01-20" data-e="2027-01-21"><td>Ajustes a la planificación académica</td><td class="d">20 ene 2027</td><td class="d">21 ene 2027</td></tr>
+            <tr class="group"><td colspan="3">Matrícula e inicio de clases</td></tr>
+            <tr data-s="2027-01-28" data-e="2027-01-30"><td>Matrícula académica – Facultad de Ingeniería y Programas Tecnológicos</td><td class="d">28 ene 2027</td><td class="d">30 ene 2027</td></tr>
+            <tr data-s="2027-01-29" data-e="2027-01-30"><td>Revisión de la matrícula académica – Facultad de Ingeniería</td><td class="d">29 ene 2027</td><td class="d">30 ene 2027</td></tr>
+            <tr data-s="2027-02-11" data-e="2027-02-12"><td>Adiciones, cancelaciones y cambio de grupo</td><td class="d">11 feb 2027</td><td class="d">12 feb 2027</td></tr>
+            <tr data-s="2027-02-15" data-e="2027-02-15"><td>Aprobación de adiciones y cancelaciones</td><td class="d">15 feb 2027</td><td class="d">15 feb 2027</td></tr>
+            <tr data-s="2027-02-12" data-e="2027-02-12"><td>Inducción de estudiantes nuevos</td><td class="d">12 feb 2027</td><td class="d">12 feb 2027</td></tr>
+            <tr data-s="2027-02-15" data-e="2027-02-15"><td>Pruebas diagnósticas y caracterización, primer semestre</td><td class="d">15 feb 2027</td><td class="d">15 feb 2027</td></tr>
+            <tr data-s="2027-01-25" data-e="2027-01-25"><td>Inicio de clases – Medicina y Enfermería</td><td class="d">25 ene 2027</td><td class="d">25 ene 2027</td></tr>
+            <tr data-s="2027-02-16" data-e="2027-02-16"><td>Inicio de clases</td><td class="d">16 feb 2027</td><td class="d">16 feb 2027</td></tr>
+            <tr data-s="2027-03-08" data-e="2027-03-09"><td>Cancelación de asignaturas</td><td class="d">08 mar 2027</td><td class="d">09 mar 2027</td></tr>
+            <tr data-s="2027-04-26" data-e="2027-05-18"><td>Cancelación de semestre</td><td class="d">26 abr 2027</td><td class="d">18 may 2027</td></tr>
+            <tr data-s="2027-05-17" data-e="2027-05-19"><td>Aprobación de cancelación de semestre en el sistema</td><td class="d">17 may 2027</td><td class="d">19 may 2027</td></tr>
+            <tr class="group"><td colspan="3">Parciales pregrado</td></tr>
+            <tr data-s="2027-03-01" data-e="2027-03-06"><td>Primer parcial – Medicina y Enfermería</td><td class="d">01 mar 2027</td><td class="d">06 mar 2027</td></tr>
+            <tr data-s="2027-03-02" data-e="2027-03-11"><td>Ingreso de notas al SMA, primer parcial – Medicina y Enfermería</td><td class="d">02 mar 2027</td><td class="d">11 mar 2027</td></tr>
+            <tr data-s="2027-03-15" data-e="2027-03-20"><td>Reporte de novedad de notas extemporáneas, primer parcial – Medicina y Enfermería</td><td class="d">15 mar 2027</td><td class="d">20 mar 2027</td></tr>
+            <tr data-s="2027-03-29" data-e="2027-04-03"><td>Primer parcial</td><td class="d">29 mar 2027</td><td class="d">03 abr 2027</td></tr>
+            <tr data-s="2027-03-30" data-e="2027-04-09"><td>Ingreso de notas al SMA, primer parcial</td><td class="d">30 mar 2027</td><td class="d">09 abr 2027</td></tr>
+            <tr data-s="2027-04-12" data-e="2027-04-19"><td>Reporte de novedad de notas extemporáneas, primer parcial</td><td class="d">12 abr 2027</td><td class="d">19 abr 2027</td></tr>
+            <tr data-s="2027-04-19" data-e="2027-04-24"><td>Segundo parcial – Medicina y Enfermería</td><td class="d">19 abr 2027</td><td class="d">24 abr 2027</td></tr>
+            <tr data-s="2027-04-20" data-e="2027-04-28"><td>Ingreso de notas al SMA, segundo parcial – Medicina y Enfermería</td><td class="d">20 abr 2027</td><td class="d">28 abr 2027</td></tr>
+            <tr data-s="2027-04-29" data-e="2027-05-06"><td>Reporte de novedad de notas extemporáneas, segundo parcial – Medicina y Enfermería</td><td class="d">29 abr 2027</td><td class="d">06 may 2027</td></tr>
+            <tr data-s="2027-05-03" data-e="2027-05-08"><td>Segundo parcial</td><td class="d">03 may 2027</td><td class="d">08 may 2027</td></tr>
+            <tr data-s="2027-05-04" data-e="2027-05-14"><td>Ingreso de notas al SMA, segundo parcial</td><td class="d">04 may 2027</td><td class="d">14 may 2027</td></tr>
+            <tr data-s="2027-05-17" data-e="2027-05-24"><td>Reporte de novedad de notas extemporáneas, segundo parcial</td><td class="d">17 may 2027</td><td class="d">24 may 2027</td></tr>
+            <tr data-s="2027-06-01" data-e="2027-06-08"><td>Examen final – Medicina y Enfermería</td><td class="d">01 jun 2027</td><td class="d">08 jun 2027</td></tr>
+            <tr data-s="2027-06-02" data-e="2027-06-12"><td>Ingreso de notas al SMA, examen final – Medicina y Enfermería</td><td class="d">02 jun 2027</td><td class="d">12 jun 2027</td></tr>
+            <tr data-s="2027-06-08" data-e="2027-06-14"><td>Examen final</td><td class="d">08 jun 2027</td><td class="d">14 jun 2027</td></tr>
+            <tr data-s="2027-06-09" data-e="2027-06-17"><td>Ingreso de notas al SMA, examen final</td><td class="d">09 jun 2027</td><td class="d">17 jun 2027</td></tr>
+            <tr data-s="2027-06-21" data-e="2027-06-22"><td>Solicitud de habilitaciones</td><td class="d">21 jun 2027</td><td class="d">22 jun 2027</td></tr>
+            <tr data-s="2027-06-21" data-e="2027-06-22"><td>Pago de habilitaciones</td><td class="d">21 jun 2027</td><td class="d">22 jun 2027</td></tr>
+            <tr data-s="2027-06-22" data-e="2027-06-23"><td>Registro de pagos de habilitaciones</td><td class="d">22 jun 2027</td><td class="d">23 jun 2027</td></tr>
+            <tr data-s="2027-06-23" data-e="2027-06-24"><td>Habilitaciones</td><td class="d">23 jun 2027</td><td class="d">24 jun 2027</td></tr>
+            <tr data-s="2027-06-24" data-e="2027-06-25"><td>Ingreso de notas al SMA, habilitaciones</td><td class="d">24 jun 2027</td><td class="d">25 jun 2027</td></tr>
+            <tr class="group"><td colspan="3">Programas tecnológicos</td></tr>
+            <tr data-s="2027-04-01" data-e="2027-06-17"><td>Ingreso de notas por modelos, según la programación del programa académico</td><td class="d">01 abr 2027</td><td class="d">17 jun 2027</td></tr>
+            <tr class="group"><td colspan="3">Grados</td></tr>
+            <tr data-s="2026-10-19" data-e="2026-12-03"><td>Recepción de actas de sustentación (1.ª y 2.ª ceremonia)</td><td class="d">19 oct 2026</td><td class="d">03 dic 2026</td></tr>
+            <tr data-s="2027-02-26" data-e="2027-02-26"><td>Ceremonia de grado presencial – Sede Riohacha</td><td class="d">26 feb 2027</td><td class="d">26 feb 2027</td></tr>
+            <tr data-s="2027-01-25" data-e="2027-03-12"><td>Recepción de actas de sustentación (3.ª y 4.ª ceremonia)</td><td class="d">25 ene 2027</td><td class="d">12 mar 2027</td></tr>
+            <tr data-s="2027-05-28" data-e="2027-05-28"><td>Ceremonia de grado presencial – Sede Riohacha</td><td class="d">28 may 2027</td><td class="d">28 may 2027</td></tr>
+            <tr class="group"><td colspan="3">Finalización del semestre</td></tr>
+            <tr data-s="2027-06-28" data-e="2027-06-28"><td>Terminación del semestre académico</td><td class="d">28 jun 2027</td><td class="d">28 jun 2027</td></tr>
+            <tr data-s="2027-06-29" data-e="2027-07-03"><td>Cierre del semestre en el sistema académico</td><td class="d">29 jun 2027</td><td class="d">03 jul 2027</td></tr>
+            <tr data-s="2027-06-28" data-e="2027-07-22"><td>Vacaciones docentes</td><td class="d">28 jun 2027</td><td class="d">22 jul 2027</td></tr>
+        </tbody>
+      </table>
+    </div></div>
+  </section>
+
+  <section id="p2" role="tabpanel" aria-labelledby="tab-2" hidden>
+    <div class="card"><div class="tscroll">
+      <table class="cal">
+        <thead><tr><th>Actividad</th><th>Desde</th><th>Hasta</th></tr></thead>
+        <tbody>
+            <tr class="group"><td colspan="3">Planificación académica 2027-2</td></tr>
+            <tr data-s="2027-04-05" data-e="2027-06-18"><td>Ingreso y aprobación de la planificación académica</td><td class="d">05 abr 2027</td><td class="d">18 jun 2027</td></tr>
+            <tr data-s="2027-06-21" data-e="2027-06-25"><td>Revisión y aprobación de la planificación académica</td><td class="d">21 jun 2027</td><td class="d">25 jun 2027</td></tr>
+            <tr data-s="2027-06-28" data-e="2027-06-30"><td>Retroalimentación de los ajustes</td><td class="d">28 jun 2027</td><td class="d">30 jun 2027</td></tr>
+            <tr data-s="2027-07-01" data-e="2027-07-02"><td>Ajustes a la planificación académica</td><td class="d">01 jul 2027</td><td class="d">02 jul 2027</td></tr>
+            <tr class="group"><td colspan="3">Matrícula e inicio de clases</td></tr>
+            <tr data-s="2027-07-22" data-e="2027-07-24"><td>Matrícula académica – Facultad de Ingeniería y Programas Tecnológicos</td><td class="d">22 jul 2027</td><td class="d">24 jul 2027</td></tr>
+            <tr data-s="2027-07-23" data-e="2027-07-24"><td>Revisión de la matrícula académica – Facultad de Ingeniería</td><td class="d">23 jul 2027</td><td class="d">24 jul 2027</td></tr>
+            <tr data-s="2027-08-02" data-e="2027-08-03"><td>Adiciones, cancelaciones y cambios de grupo</td><td class="d">02 ago 2027</td><td class="d">03 ago 2027</td></tr>
+            <tr data-s="2027-08-04" data-e="2027-08-04"><td>Aprobación de adiciones, cancelaciones y cambios de grupo</td><td class="d">04 ago 2027</td><td class="d">04 ago 2027</td></tr>
+            <tr data-s="2027-08-02" data-e="2027-08-03"><td>Inducción de estudiantes nuevos</td><td class="d">02 ago 2027</td><td class="d">03 ago 2027</td></tr>
+            <tr data-s="2027-08-04" data-e="2027-08-05"><td>Pruebas diagnósticas, primer semestre</td><td class="d">04 ago 2027</td><td class="d">05 ago 2027</td></tr>
+            <tr data-s="2027-08-05" data-e="2027-08-06"><td>Caracterización estudiantil, primer semestre</td><td class="d">05 ago 2027</td><td class="d">06 ago 2027</td></tr>
+            <tr data-s="2027-07-19" data-e="2027-07-19"><td>Inicio de clases – Medicina y Enfermería</td><td class="d">19 jul 2027</td><td class="d">19 jul 2027</td></tr>
+            <tr data-s="2027-08-09" data-e="2027-08-09"><td>Inicio de clases</td><td class="d">09 ago 2027</td><td class="d">09 ago 2027</td></tr>
+            <tr data-s="2027-09-01" data-e="2027-09-02"><td>Cancelación de asignaturas</td><td class="d">01 sep 2027</td><td class="d">02 sep 2027</td></tr>
+            <tr data-s="2027-09-02" data-e="2027-09-03"><td>Aprobación de cancelación de asignaturas</td><td class="d">02 sep 2027</td><td class="d">03 sep 2027</td></tr>
+            <tr data-s="2027-10-19" data-e="2027-11-05"><td>Cancelación de semestre</td><td class="d">19 oct 2027</td><td class="d">05 nov 2027</td></tr>
+            <tr class="group"><td colspan="3">Parciales pregrado</td></tr>
+            <tr data-s="2027-08-23" data-e="2027-08-28"><td>Primer parcial – Medicina y Enfermería</td><td class="d">23 ago 2027</td><td class="d">28 ago 2027</td></tr>
+            <tr data-s="2027-08-24" data-e="2027-09-02"><td>Ingreso de notas al SMA, primer parcial – Medicina y Enfermería</td><td class="d">24 ago 2027</td><td class="d">02 sep 2027</td></tr>
+            <tr data-s="2027-09-03" data-e="2027-09-09"><td>Reporte de novedad de notas extemporáneas, primer parcial – Medicina y Enfermería</td><td class="d">03 sep 2027</td><td class="d">09 sep 2027</td></tr>
+            <tr data-s="2027-09-13" data-e="2027-09-18"><td>Primer parcial</td><td class="d">13 sep 2027</td><td class="d">18 sep 2027</td></tr>
+            <tr data-s="2027-09-14" data-e="2027-09-22"><td>Ingreso de notas al SMA, primer parcial</td><td class="d">14 sep 2027</td><td class="d">22 sep 2027</td></tr>
+            <tr data-s="2027-09-23" data-e="2027-10-01"><td>Reporte de novedad de notas extemporáneas, primer parcial</td><td class="d">23 sep 2027</td><td class="d">01 oct 2027</td></tr>
+            <tr data-s="2027-10-04" data-e="2027-10-09"><td>Segundo parcial – Medicina y Enfermería</td><td class="d">04 oct 2027</td><td class="d">09 oct 2027</td></tr>
+            <tr data-s="2027-10-05" data-e="2027-10-16"><td>Ingreso de notas al SMA, segundo parcial – Medicina y Enfermería</td><td class="d">05 oct 2027</td><td class="d">16 oct 2027</td></tr>
+            <tr data-s="2027-10-17" data-e="2027-10-23"><td>Reporte de novedad de notas extemporáneas, segundo parcial – Medicina y Enfermería</td><td class="d">17 oct 2027</td><td class="d">23 oct 2027</td></tr>
+            <tr data-s="2027-10-19" data-e="2027-10-25"><td>Segundo parcial</td><td class="d">19 oct 2027</td><td class="d">25 oct 2027</td></tr>
+            <tr data-s="2027-10-20" data-e="2027-10-28"><td>Ingreso de notas al SMA, segundo parcial</td><td class="d">20 oct 2027</td><td class="d">28 oct 2027</td></tr>
+            <tr data-s="2027-10-28" data-e="2027-11-05"><td>Reporte de novedad de notas extemporáneas, segundo parcial</td><td class="d">28 oct 2027</td><td class="d">05 nov 2027</td></tr>
+            <tr data-s="2027-11-16" data-e="2027-11-22"><td>Examen final – Medicina y Enfermería</td><td class="d">16 nov 2027</td><td class="d">22 nov 2027</td></tr>
+            <tr data-s="2027-11-17" data-e="2027-11-25"><td>Ingreso de notas al SMA, examen final – Medicina y Enfermería</td><td class="d">17 nov 2027</td><td class="d">25 nov 2027</td></tr>
+            <tr data-s="2027-11-22" data-e="2027-11-27"><td>Examen final</td><td class="d">22 nov 2027</td><td class="d">27 nov 2027</td></tr>
+            <tr data-s="2027-11-23" data-e="2027-12-02"><td>Ingreso de notas al SMA, examen final</td><td class="d">23 nov 2027</td><td class="d">02 dic 2027</td></tr>
+            <tr data-s="2027-12-04" data-e="2027-12-06"><td>Solicitud de habilitaciones</td><td class="d">04 dic 2027</td><td class="d">06 dic 2027</td></tr>
+            <tr data-s="2027-12-04" data-e="2027-12-06"><td>Pago de habilitaciones</td><td class="d">04 dic 2027</td><td class="d">06 dic 2027</td></tr>
+            <tr data-s="2027-12-07" data-e="2027-12-07"><td>Registro de pagos de habilitaciones</td><td class="d">07 dic 2027</td><td class="d">07 dic 2027</td></tr>
+            <tr data-s="2027-12-09" data-e="2027-12-09"><td>Habilitaciones</td><td class="d">09 dic 2027</td><td class="d">09 dic 2027</td></tr>
+            <tr data-s="2027-12-09" data-e="2027-12-10"><td>Ingreso de notas al SMA, habilitaciones</td><td class="d">09 dic 2027</td><td class="d">10 dic 2027</td></tr>
+            <tr class="group"><td colspan="3">Programas tecnológicos</td></tr>
+            <tr data-s="2027-09-13" data-e="2027-12-02"><td>Ingreso de notas por modelos, según la programación del programa académico</td><td class="d">13 sep 2027</td><td class="d">02 dic 2027</td></tr>
+            <tr class="group"><td colspan="3">Grados</td></tr>
+            <tr data-s="2027-04-26" data-e="2027-06-18"><td>Recepción de actas de sustentación (5.ª y 6.ª ceremonia)</td><td class="d">26 abr 2027</td><td class="d">18 jun 2027</td></tr>
+            <tr data-s="2027-08-26" data-e="2027-08-27"><td>Ceremonia de grado presencial – Sede Riohacha</td><td class="d">26 ago 2027</td><td class="d">27 ago 2027</td></tr>
+            <tr data-s="2027-07-21" data-e="2027-09-07"><td>Recepción de actas de sustentación (7.ª y 8.ª ceremonia)</td><td class="d">21 jul 2027</td><td class="d">07 sep 2027</td></tr>
+            <tr data-s="2027-11-18" data-e="2027-11-19"><td>Ceremonia de grado presencial – Sede Riohacha</td><td class="d">18 nov 2027</td><td class="d">19 nov 2027</td></tr>
+            <tr class="group"><td colspan="3">Finalización del semestre</td></tr>
+            <tr data-s="2027-12-10" data-e="2027-12-10"><td>Terminación del semestre académico</td><td class="d">10 dic 2027</td><td class="d">10 dic 2027</td></tr>
+            <tr data-s="2027-12-11" data-e="2027-12-15"><td>Cierre del semestre en el sistema académico</td><td class="d">11 dic 2027</td><td class="d">15 dic 2027</td></tr>
+            <tr data-s="2027-12-23" data-e="2028-01-17"><td>Vacaciones docentes</td><td class="d">23 dic 2027</td><td class="d">17 ene 2028</td></tr>
+            <tr data-s="2027-11-08" data-e="2027-12-10"><td>Ingreso y aprobación de la planificación académica 2028</td><td class="d">08 nov 2027</td><td class="d">10 dic 2027</td></tr>
+        </tbody>
+      </table>
+    </div></div>
+  </section>
+
+  <p class="source">Fuente: Acuerdo No. 026 de 2026 del Consejo Académico (26 de octubre de 2026). Se incluyen las actividades de interés docente; inscripciones, admisiones, matrícula financiera y preuniversitario se consultan en el acuerdo.</p>
+</main>
+
+<footer>
+  <div class="wrap">Programas en Energías · Facultad de Ingeniería · Universidad de La Guajira</div>
+</footer>
+
+<script>
+(function(){
+  // Fecha de hoy en Colombia (UTC-5), formato AAAA-MM-DD
+  var now = new Date(Date.now() - 5*3600*1000).toISOString().slice(0,10);
+
+  document.querySelectorAll('table.cal').forEach(function(t){
+    var nextMarked = false;
+    t.querySelectorAll('tr[data-s]').forEach(function(r){
+      var s = r.dataset.s, e = r.dataset.e, c = r.cells[0], tag = document.createElement('span');
+      if (now > e) { r.classList.add('done'); }
+      else if (now >= s) { r.classList.add('now'); tag.className='tag now'; tag.textContent='En curso'; c.appendChild(tag); }
+      else if (!nextMarked) { nextMarked = true; r.classList.add('next'); tag.className='tag next'; tag.textContent='Próximo'; c.appendChild(tag); }
+    });
+    // Ocultar los títulos de grupo que se quedaron sin actividades pendientes
+    t.querySelectorAll('tr.group').forEach(function(g){
+      var r = g.nextElementSibling, pending = false;
+      while (r && !r.classList.contains('group')) { if (!r.classList.contains('done')) pending = true; r = r.nextElementSibling; }
+      if (!pending) g.classList.add('done');
+    });
+    var body = t.tBodies[0];
+    if (!body.querySelector('tr:not(.done)')) {
+      body.insertAdjacentHTML('beforeend', '<tr class="empty"><td colspan="3"><small>No quedan fechas pendientes en este periodo.</small></td></tr>');
+    }
+  });
+
+  // Pestañas: abre el segundo periodo cuando el primero ya terminó
+  var tabs = [document.getElementById('tab-1'), document.getElementById('tab-2')];
+  function select(i){
+    tabs.forEach(function(tab, j){
+      tab.setAttribute('aria-selected', i === j);
+      tab.tabIndex = i === j ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = i !== j;
+    });
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener('click', function(){ select(i); });
+    tab.addEventListener('keydown', function(ev){
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { var k = 1 - i; select(k); tabs[k].focus(); }
+    });
+  });
+  select(now > '2027-07-03' ? 1 : 0);
+
+  // Botón para mostrar u ocultar las fechas que ya pasaron
+  var toggle = document.getElementById('past-toggle'), main = document.getElementById('cal2027');
+  toggle.addEventListener('click', function(){
+    var on = main.classList.toggle('show-past');
+    toggle.setAttribute('aria-pressed', on);
+    toggle.textContent = on ? 'Ocultar fechas pasadas' : 'Ver fechas pasadas';
+  });
+})();
+</script>
+</body>
+</html>
